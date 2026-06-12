@@ -9,6 +9,7 @@ import {
   Loader2,
   ArrowRight,
   Shield,
+  SquareArrowRightExit,
 } from "lucide-react";
 import { api } from "@/lib/api";
 import { Visitor } from "@/shared/types";
@@ -136,7 +137,25 @@ export default function CheckInPage() {
   return (
     <main className="flex min-h-screen flex-col items-center justify-center py-12 px-4 bg-slate-50 sm:px-6 lg:px-8">
       {/* Header with Admin Button */}
-      <div className="w-full max-w-4xl mb-6 flex justify-end">
+      <div className="w-full max-w-4xl mb-6 flex justify-start gap-4">
+        <div className="relative group">
+          <Link
+            href="/checkout"
+            className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-slate-800 to-slate-900 hover:from-slate-700 hover:to-slate-800 text-white text-sm font-medium rounded-xl transition-all duration-300 shadow-md hover:shadow-lg transform hover:scale-105 group"
+          >
+            <SquareArrowRightExit className="h-4 w-4" />
+            <span>Visitor Check-out</span>
+          </Link>
+
+          {/* Tooltip */}
+          <div className="absolute right-0 mt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-10">
+            <div className="bg-slate-800 text-white text-xs rounded-lg px-3 py-2 whitespace-nowrap shadow-lg">
+              Checkout the visitor.
+              <div className="absolute -top-1 right-4 w-2 h-2 bg-slate-800 rotate-45"></div>
+            </div>
+          </div>
+        </div>
+
         <div className="relative group">
           <Link
             href="/admin/login"
